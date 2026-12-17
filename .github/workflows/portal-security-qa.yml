@@ -55,6 +55,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run mobile and desktop regression
         run: node tests/portal-browser-smoke.cjs
+      - name: Run enforced-CSP regression (all pages, no violations)
+        run: node tests/csp-enforced-smoke.cjs
 
   software-composition-and-secret-scan:
     name: Vendored library SBOM and repository scan

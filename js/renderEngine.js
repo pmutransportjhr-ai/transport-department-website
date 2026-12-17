@@ -159,14 +159,14 @@
                             <a href="tel:${navData.topStrip.helpline}"><i class="fa fa-phone"></i> ${navData.topStrip.helplineText}</a>
                             <a class="sr-only-focusable" href="#main-content">Skip to Main Content</a>
                             <span class="font-controls" aria-label="Font Controls">
-                                <a href="javascript:void(0)" onclick="RenderEngine.changeFontSize(-1)" title="Decrease Font Size">A−</a>
-                                <a href="javascript:void(0)" onclick="RenderEngine.changeFontSize(0)" title="Reset Font Size">A</a>
-                                <a href="javascript:void(0)" onclick="RenderEngine.changeFontSize(1)" title="Increase Font Size">A+</a>
+                                <a href="#" role="button" data-action="font-size" data-delta="-1" title="Decrease Font Size">A−</a>
+                                <a href="#" role="button" data-action="font-size" data-delta="0" title="Reset Font Size">A</a>
+                                <a href="#" role="button" data-action="font-size" data-delta="1" title="Increase Font Size">A+</a>
                             </span>
-                            <a href="javascript:void(0)" onclick="RenderEngine.toggleContrast()" aria-label="Toggle High Contrast" title="Toggle Contrast Mode">
+                            <a href="#" role="button" data-action="contrast" aria-label="Toggle High Contrast" title="Toggle Contrast Mode">
                                 <i class="fa fa-moon-o"></i>
                             </a>
-                            <a href="javascript:void(0)" title="Select Language">English <i class="fa fa-angle-down"></i></a>
+                            <a href="#" role="button" data-action="noop" title="Select Language">English <i class="fa fa-angle-down"></i></a>
                             <span class="visitor-count">
                                 <i class="fa fa-bar-chart"></i> Visitors: 
                                 <img src="https://hits.sh/transport.jharkhand.gov.in/.svg?style=flat-square" alt="Visitor Counter" />
@@ -504,7 +504,7 @@
             const categories = ['All Categories', 'Notifications', 'Traffic & DL', 'Forms', 'Portals'];
 
             let filterTabsHtml = categories.map(cat => `
-                <button class="repo-pill-btn ${cat === categoryFilter ? 'active' : ''}" onclick="RenderEngine.renderRepositoryDesk('${cat}')">
+                <button class="repo-pill-btn ${cat === categoryFilter ? 'active' : ''}" data-action="repo-filter" data-cat="${cat}">
                     ${cat}
                 </button>
             `).join('');
@@ -708,7 +708,7 @@
             }
 
             let tabsHtml = categories.map(cat => `
-                <button class="gallery-pill-btn ${cat === filterCategory ? 'active' : ''}" onclick="RenderEngine.renderMediaGallery('${cat}')">
+                <button class="gallery-pill-btn ${cat === filterCategory ? 'active' : ''}" data-action="gallery-filter" data-cat="${cat}">
                     ${cat}
                 </button>
             `).join('');
@@ -900,13 +900,13 @@
                             <div class="social-feed-card">
                                 <div class="feed-card-header">
                                     <div class="feed-tabs">
-                                        <button class="feed-tab-btn ${activeTab === 'tweets' ? 'active' : ''}" onclick="RenderEngine.renderSocialMediaHub('tweets')">
+                                        <button class="feed-tab-btn ${activeTab === 'tweets' ? 'active' : ''}" data-action="social-tab" data-tab="tweets">
                                             <i class="fa fa-twitter" style="color:#1da1f2;"></i> Latest Tweets
                                         </button>
-                                        <button class="feed-tab-btn ${activeTab === 'videos' ? 'active' : ''}" onclick="RenderEngine.renderSocialMediaHub('videos')">
+                                        <button class="feed-tab-btn ${activeTab === 'videos' ? 'active' : ''}" data-action="social-tab" data-tab="videos">
                                             <i class="fa fa-youtube-play" style="color:#ff0000;"></i> Videos
                                         </button>
-                                        <button class="feed-tab-btn ${activeTab === 'facebook' ? 'active' : ''}" onclick="RenderEngine.renderSocialMediaHub('facebook')">
+                                        <button class="feed-tab-btn ${activeTab === 'facebook' ? 'active' : ''}" data-action="social-tab" data-tab="facebook">
                                             <i class="fa fa-facebook" style="color:#1877f2;"></i> Facebook
                                         </button>
                                     </div>

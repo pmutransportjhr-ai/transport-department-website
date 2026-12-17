@@ -66,17 +66,17 @@
     <div class="search-toolbar-card">
         <div class="search-input-wrap">
             <i class="fa fa-search"></i>
-            <input type="text" id="contactSearchInput" onkeyup="filterContactCards()" placeholder="Search by officer name, district (e.g. Ranchi, Dhanbad), designation, or email...">
+            <input type="text" id="contactSearchInput" placeholder="Search by officer name, district (e.g. Ranchi, Dhanbad), designation, or email...">
         </div>
     </div>
 
     <div class="filter-tab-bar">
-        <button class="filter-btn active" onclick="filterCategory('all', this)"><i class="fa fa-th"></i> All Contacts <span class="count-badge">40</span></button>
-        <button class="filter-btn" onclick="filterCategory('hq', this)"><i class="fa fa-building"></i> HQ Leadership <span class="count-badge">8</span></button>
-        <button class="filter-btn" onclick="filterCategory('rta', this)"><i class="fa fa-shield"></i> Regional RTAs <span class="count-badge">5</span></button>
-        <button class="filter-btn" onclick="filterCategory('dto', this)"><i class="fa fa-map-marker"></i> District DTOs <span class="count-badge">24</span></button>
-        <button class="filter-btn" onclick="filterCategory('mvi', this)"><i class="fa fa-wrench"></i> MVI Inspectors <span class="count-badge">8</span></button>
-        <button class="filter-btn" onclick="filterCategory('helpdesk', this)"><i class="fa fa-headset"></i> Helpdesks <span class="count-badge">3</span></button>
+        <button class="filter-btn active" data-action="contact-category" data-cat="all"><i class="fa fa-th"></i> All Contacts <span class="count-badge">40</span></button>
+        <button class="filter-btn" data-action="contact-category" data-cat="hq"><i class="fa fa-building"></i> HQ Leadership <span class="count-badge">8</span></button>
+        <button class="filter-btn" data-action="contact-category" data-cat="rta"><i class="fa fa-shield"></i> Regional RTAs <span class="count-badge">5</span></button>
+        <button class="filter-btn" data-action="contact-category" data-cat="dto"><i class="fa fa-map-marker"></i> District DTOs <span class="count-badge">24</span></button>
+        <button class="filter-btn" data-action="contact-category" data-cat="mvi"><i class="fa fa-wrench"></i> MVI Inspectors <span class="count-badge">8</span></button>
+        <button class="filter-btn" data-action="contact-category" data-cat="helpdesk"><i class="fa fa-headset"></i> Helpdesks <span class="count-badge">3</span></button>
     </div>
 
     <!-- HQ Section -->
@@ -999,35 +999,6 @@
         </div>
     </div>
 
-    <script>
-        function filterContactCards() {
-            var q = document.getElementById('contactSearchInput').value.toLowerCase();
-            var cards = document.querySelectorAll('.contact-card-item');
-            cards.forEach(function(card) {
-                var text = card.getAttribute('data-search');
-                if (text.indexOf(q) !== -1) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        function filterCategory(cat, btn) {
-            document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-
-            var groups = ['hq', 'rta', 'dto', 'mvi', 'helpdesk'];
-            groups.forEach(function(g) {
-                var el = document.getElementById('sec-' + g);
-                if (cat === 'all' || cat === g) {
-                    el.style.display = 'block';
-                } else {
-                    el.style.display = 'none';
-                }
-            });
-        }
-    </script>
     
             </article>
         </div>
@@ -1043,13 +1014,7 @@
     <script src="js/data/officialsData.js"></script>
     <script src="js/data/notificationsData.js"></script>
     <script src="js/renderEngine.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            RenderEngine.initHeader();
-            RenderEngine.initTicker();
-            RenderEngine.initFooter();
-        });
-    </script>
+    <script src="js/page-init.js"></script>
     <script src="js/custom.js"></script>
 </body>
 </html>

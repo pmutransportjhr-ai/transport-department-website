@@ -74,6 +74,23 @@ for (const file of walk(path.join(root, 'js'))) {
 }
 if (!syntaxFailed) pass('All JavaScript files pass node --check');
 
+// ---- Audit closure (Dec 2026) regression checks -------------------------------------------
+const htmlFiles = fs.readdirSync(root).filter((f) => f.endsWith('.html'));
+const inlineJs = htmlFiles.filter((f) => /<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/i.test(read(f)) ||
+  /\son(click|keyup|load|error|submit|change|mouseover)\s*=/i.test(read(f)) || /href\s*=\s*"javascript:/i.test(read(f)));
+if (inlineJs.length) fail('Inline script/handler/javascript: URL found (breaks enforced CSP): ' + inlineJs.join(', '));
+else pass('No inline scripts, inline event handlers or javascript: URLs in any page');
+if (/script-src[^;]*'unsafe-inline'/.test(headers)) fail("CSP script-src must not contain 'unsafe-inline'"); else pass("CSP script-src has no 'unsafe-inline'");
+const headerDirectives = headers.replace(/^\s*#.*$/gm, '');
+if (!/add_header Content-Security-Policy "/.test(headerDirectives) || /Report-Only/i.test(headerDirectives)) fail('CSP must be enforced, not Report-Only'); else pass('CSP is enforced (not Report-Only)');
+if (!/X-XSS-Protection "1; mode=block"/.test(headers)) fail('X-XSS-Protection must be "1; mode=block"'); else pass('X-XSS-Protection header set');
+const cors = read('security/nginx-cors-exact-origin.conf');
+if (/Access-Control-Allow-Origin\s+"\*"|\$http_origin|Allow-Credentials/.test(cors.replace(/^\s*#.*$/gm, ''))) fail('CORS snippet must be a fixed exact origin without credentials'); else pass('CORS snippet is a fixed exact origin');
+const legacy = ['backup', '.htaccess', 'css/bootstrap-theme.min.css', 'css/bootstrap.css', 'js/html5shiv.min.js', 'js/respond.min.js']
+  .filter((f) => fs.existsSync(path.join(root, f)));
+if (legacy.length) fail('Legacy/vulnerable files still present: ' + legacy.join(', ')); else pass('No legacy Bootstrap 3 / Apache / backup files in the tree');
+if (!fs.existsSync(path.join(root, '404.html'))) fail('404.html (generic error page) missing'); else pass('Generic 404 page present');
+
 const tmpArchive = path.join(os.tmpdir(), 'transport-portal-webroot-qa-' + process.pid + '.tar.gz');
 const packageBuild = spawnSync('bash', [path.join(root, 'scripts/build-deployment-package.sh'), tmpArchive], { encoding: 'utf8' });
 if (packageBuild.status !== 0) fail('Safe deployment package build failed: ' + (packageBuild.stderr || packageBuild.stdout));

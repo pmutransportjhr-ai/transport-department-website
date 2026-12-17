@@ -75,7 +75,7 @@
                     <div style="margin-bottom:20px;">
                         <div style="position:relative;display:flex;align-items:center;">
                             <i class="fa fa-search" style="position:absolute;left:16px;color:#007541;font-size:16px;"></i>
-                            <input type="text" id="rtoSearchInput" onkeyup="filterRtoCards()" placeholder="Search district name or code (e.g. JH-01, Ranchi, Dhanbad, Jamshedpur, Bokaro, Deoghar)..." style="width:100%;height:46px;border:1px solid var(--border-color);border-radius:8px;padding:0 16px 0 46px;font-size:14px;outline:none;background:#ffffff;">
+                            <input type="text" id="rtoSearchInput" placeholder="Search district name or code (e.g. JH-01, Ranchi, Dhanbad, Jamshedpur, Bokaro, Deoghar)..." style="width:100%;height:46px;border:1px solid var(--border-color);border-radius:8px;padding:0 16px 0 46px;font-size:14px;outline:none;background:#ffffff;">
                         </div>
                     </div>
 
@@ -385,26 +385,7 @@
     <script src="js/data/navData.js"></script>
     <script src="js/data/notificationsData.js"></script>
     <script src="js/renderEngine.js"></script>
-    <script>
-        function filterRtoCards() {
-            var q = document.getElementById('rtoSearchInput').value.toLowerCase();
-            var cards = document.querySelectorAll('.rto-card-item');
-            cards.forEach(function(card) {
-                var text = card.getAttribute('data-search');
-                if (text.indexOf(q) !== -1) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        document.addEventListener('DOMContentLoaded', function () {
-            RenderEngine.initHeader();
-            RenderEngine.initTicker();
-            RenderEngine.initFooter();
-        });
-    </script>
+    <script src="js/page-init.js"></script>
     <script src="js/custom.js"></script>
 </body>
 </html>

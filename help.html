@@ -12,20 +12,6 @@
     <link href="css/custom.css" rel="stylesheet">
     <script src="js/jquery.min.js"></script>
     <script src="js/custom.js"></script>
-    <script>
-        function increaseFontSize() {
-            var p = document.getElementsByTagName('p');
-            for(var i=0; i<p.length; i++) { p[i].style.fontSize = "16px"; }
-        }
-        function normalFontSize() {
-            var p = document.getElementsByTagName('p');
-            for(var i=0; i<p.length; i++) { p[i].style.fontSize = "14px"; }
-        }
-        function decreaseFontSize() {
-            var p = document.getElementsByTagName('p');
-            for(var i=0; i<p.length; i++) { p[i].style.fontSize = "12px"; }
-        }
-    </script>
 </head>
 <body>
 
@@ -39,9 +25,9 @@
                 <a href="tel:1033"><i class="fa fa-phone"></i> National Highway Helpline: 1033</a>
                 <a href="#skipcontent">Skip to Main Content</a>
                 <span class="font-controls">
-                    <a href="javascript:decreaseFontSize();" title="Decrease Font Size">A−</a>
-                    <a href="javascript:normalFontSize();" title="Reset Font Size">A</a>
-                    <a href="javascript:increaseFontSize();" title="Increase Font Size">A+</a>
+                    <a href="#" role="button" data-action="page-font" data-px="12" title="Decrease Font Size">A−</a>
+                    <a href="#" role="button" data-action="page-font" data-px="14" title="Reset Font Size">A</a>
+                    <a href="#" role="button" data-action="page-font" data-px="16" title="Increase Font Size">A+</a>
                 </span>
                 <a href="#" aria-label="Toggle contrast" title="High Contrast Mode"><i class="fa fa-moon-o"></i></a>
                 <a href="#" title="Select Language">English <i class="fa fa-angle-down"></i></a>

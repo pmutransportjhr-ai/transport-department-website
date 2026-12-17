@@ -70,7 +70,7 @@
 
                     <!-- Search Filter Bar -->
                     <div style="margin-bottom:20px;">
-                        <input type="text" id="actsSearchInput" onkeyup="filterActCards()" placeholder="Search Acts, Central Rules, MVI Cadre, E-Rickshaw notifications..." style="width:100%;height:44px;border:1px solid var(--border-color);border-radius:8px;padding:0 16px;font-size:14px;outline:none;">
+                        <input type="text" id="actsSearchInput" placeholder="Search Acts, Central Rules, MVI Cadre, E-Rickshaw notifications..." style="width:100%;height:44px;border:1px solid var(--border-color);border-radius:8px;padding:0 16px;font-size:14px;outline:none;">
                     </div>
 
                     <div class="row">
@@ -134,15 +134,6 @@
         </div>
     </main>
 
-    <script>
-        function filterActCards() {
-            var q = document.getElementById('actsSearchInput').value.toLowerCase();
-            document.querySelectorAll('.act-card-item').forEach(function(card) {
-                var text = card.getAttribute('data-search');
-                card.style.display = (text.indexOf(q) !== -1) ? 'block' : 'none';
-            });
-        }
-    </script>
 
     <!-- MAIN FOOTER CONTAINER -->
     <footer id="main-footer"></footer>

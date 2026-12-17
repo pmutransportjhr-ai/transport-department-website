@@ -67,13 +67,13 @@
 
                     <!-- Interactive Tab Pills -->
                     <div class="sign-tabs-bar" style="display:flex;gap:8px;margin-top:20px;margin-bottom:20px;flex-wrap:wrap;">
-                        <button class="sign-tab-btn active" onclick="switchSignTab('mandatory', this)" style="background:#007541;color:#ffffff;border:none;padding:10px 20px;border-radius:20px;font-weight:800;font-size:13.5px;cursor:pointer;">
+                        <button class="sign-tab-btn active" data-action="sign-tab" data-tab="mandatory" style="background:#007541;color:#ffffff;border:none;padding:10px 20px;border-radius:20px;font-weight:800;font-size:13.5px;cursor:pointer;">
                             <i class="fa fa-ban" style="margin-right:6px;"></i> Mandatory Signs
                         </button>
-                        <button class="sign-tab-btn" onclick="switchSignTab('cautionary', this)" style="background:#f3f8f4;color:#26382b;border:none;padding:10px 20px;border-radius:20px;font-weight:700;font-size:13.5px;cursor:pointer;">
+                        <button class="sign-tab-btn" data-action="sign-tab" data-tab="cautionary" style="background:#f3f8f4;color:#26382b;border:none;padding:10px 20px;border-radius:20px;font-weight:700;font-size:13.5px;cursor:pointer;">
                             <i class="fa fa-exclamation-triangle" style="margin-right:6px;color:#f3a800;"></i> Cautionary Signs
                         </button>
-                        <button class="sign-tab-btn" onclick="switchSignTab('informatory', this)" style="background:#f3f8f4;color:#26382b;border:none;padding:10px 20px;border-radius:20px;font-weight:700;font-size:13.5px;cursor:pointer;">
+                        <button class="sign-tab-btn" data-action="sign-tab" data-tab="informatory" style="background:#f3f8f4;color:#26382b;border:none;padding:10px 20px;border-radius:20px;font-weight:700;font-size:13.5px;cursor:pointer;">
                             <i class="fa fa-info-circle" style="margin-right:6px;color:#1670f5;"></i> Informatory Signs
                         </button>
                     </div>
@@ -485,33 +485,7 @@
     <script src="js/data/navData.js"></script>
     <script src="js/data/notificationsData.js"></script>
     <script src="js/renderEngine.js"></script>
-    <script>
-        function switchSignTab(tabId, btn) {
-            document.querySelectorAll('.sign-tab-btn').forEach(function(b) {
-                b.classList.remove('active');
-                b.style.background = '#f3f8f4';
-                b.style.color = '#26382b';
-            });
-            document.querySelectorAll('.sign-tab-pane').forEach(function(p) {
-                p.style.display = 'none';
-            });
-
-            btn.classList.add('active');
-            btn.style.background = '#007541';
-            btn.style.color = '#ffffff';
-
-            var targetPane = document.getElementById('pane-' + tabId);
-            if (targetPane) {
-                targetPane.style.display = 'block';
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', function () {
-            RenderEngine.initHeader();
-            RenderEngine.initTicker();
-            RenderEngine.initFooter();
-        });
-    </script>
+    <script src="js/page-init.js"></script>
     <script src="js/custom.js"></script>
 </body>
 </html>
