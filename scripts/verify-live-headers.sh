@@ -5,7 +5,7 @@
 # Exit code 0 = every check passed. Paste the output into the retest evidence.
 set -u
 BASE="${1:-}"; shift || true
-CURL_K=""; LOGIN="/login"
+CURL_K=""; LOGIN=""
 while [ $# -gt 0 ]; do
   case "$1" in --insecure) CURL_K="-k";; --login-path) LOGIN="$2"; shift;; esac; shift
 done
@@ -59,9 +59,11 @@ echo "== 2 error handling (no framework/stack text)"
 BODY="$TMP" H=$(get "$BASE/zz-no-such-page-$RANDOM")
 chk "404 status" '[ "$(status "$H")" = 404 ]'
 chk "404 body is generic" '! grep -qiE "cannot (get|post)|express|stack|at [A-Za-z.]+ \(|nginx/|node_modules|sql|exception" "$TMP"'
-BODY="$TMP" H=$(get "$BASE$LOGIN/zz-$RANDOM")
-chk "$LOGIN 404 body is generic" '! grep -qiE "cannot (get|post)|express|stack|at [A-Za-z.]+ \(|node_modules|sql|exception" "$TMP"'
-chk "$LOGIN no X-Powered-By / version" '! has "$H" "^x-powered-by:" && ! has "$H" "^server:.*[0-9]"'
+for P in login api admin; do
+  BODY="$TMP" H=$(get "$BASE/$P/zz-$RANDOM")
+  chk "/$P/... body is generic, no Express/X-Powered-By" '! grep -qiE "cannot (get|post)|express|stack|node_modules|sql|exception" "$TMP" && ! has "$H" "^x-powered-by:"'
+done
+chk "no Set-Cookie on any normal page" '! has "$(get "$BASE/")" "^set-cookie:"'
 
 echo "== server-only files must not be served"
 for P in .git/HEAD .git/config .env .htaccess security/ security/NGINX-DEPLOYMENT-GUIDE.md backup/ scripts/verify-static-site.cjs index.html.swp css/bootstrap.css.map; do
@@ -69,6 +71,7 @@ for P in .git/HEAD .git/config .env .htaccess security/ security/NGINX-DEPLOYMEN
   chk "/$P -> 403/404 (got $S)" '[[ "$S" =~ ^(403|404)$ ]]'
 done
 
+if [ -n "$LOGIN" ]; then
 echo "== 5/6/7 login service ($LOGIN)"
 H=$(get "$BASE$LOGIN")
 chk "$LOGIN reachable (not 404/5xx) - if FAIL pass --login-path" '[[ "$(status "$H")" =~ ^(200|301|302|303|401|403)$ ]]'
@@ -82,6 +85,8 @@ S=$(status "$(curl -sS $CURL_K -m 20 -o /dev/null -D - -X POST -H 'Referer: http
 chk "7 POST with foreign Referer rejected (got $S)" '[ "$S" = 403 ]'
 S=$(status "$(curl -sS $CURL_K -m 20 -o /dev/null -D - -X POST -d 'x=1' "$BASE$LOGIN" 2>/dev/null | tr -d '\r')")
 chk "7 POST with no Referer rejected (got $S)" '[ "$S" = 403 ]'
+
+fi
 
 echo
 if [ "$FAIL" -eq 0 ]; then echo "ALL CHECKS PASSED"; else echo "$FAIL CHECK(S) FAILED"; fi

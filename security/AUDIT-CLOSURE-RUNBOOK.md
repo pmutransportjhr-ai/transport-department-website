@@ -20,6 +20,7 @@ ETag, Server or cookie flags.
 | `tests/csp-enforced-smoke.cjs`, extended `verify-static-site.cjs`, CI step | Fail the build if inline JS or a weaker CSP comes back |
 
 ## Deploy (on the audited server, in this order)
+0. There is no login: stop and remove any Express/Node app, `/login` proxy or cookie-setting service on the host (`ss -ltnp`, `pm2 ls`, `systemctl list-units | grep -i node`). Then findings 2, 5 and 7 close by themselves.
 1. Build the package: `bash scripts/build-deployment-package.sh /tmp/portal.tgz`; extract into a fresh release dir, switch the web root to it. **Delete** the old tree first: no `.git`, `.htaccess`, `.swp`, `security/`, `backup/` may remain in the web root (2 GB PDFs are expected; nothing else).
 2. Install snippets (as `root`):
    ```sh
